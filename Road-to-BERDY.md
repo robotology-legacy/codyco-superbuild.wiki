@@ -2,7 +2,7 @@ Final Goal
 ----------
 I will try to briefly described the problem that BERDY is expected to solve. Given a set of measurements  we want to estimate
 the whole-body "state" of the robot. 
-# State of the robot
+### State of the robot
 In this dynamics estimation context, with "state" we define all the quantities of interest, not only the "state" in control. This encompass
   * the "position" of the free floating robot (i.e. its joint positions and the position/orientation of a link wrt an inertial frame) `q`,
   * the "velocity" of the free floating robot (i.e. its joint velocities and the twist of a link wrt an inertial frame) `\nu`.  
