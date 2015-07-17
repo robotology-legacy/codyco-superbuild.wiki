@@ -1,20 +1,16 @@
-I open this issue to list all the things we are missing to reach an implementation of the BERDY estimation framework running on the real robot. 
-I am currently working for a paper on the matlab version of BERDY, contained in https://github.com/iron76/bnt_time_varying , so now I am getting some insight on the problem. I will try to outline what we already have and what is missing. 
-
-I will try to use the notations of BERDY papers in the issue.
-
-Goal
-------
-I will try to briefly described the problem. Given a set of measurements  we want to estimate
-the whole-body "state" of the robot. In this dynamics estimation context, with "state" we define all the quantities of interest, not only the "state" in control. This encompass
+Final Goal
+----------
+I will try to briefly described the problem that BERDY is expected to solve. Given a set of measurements  we want to estimate
+the whole-body "state" of the robot. 
+# State of the robot
+In this dynamics estimation context, with "state" we define all the quantities of interest, not only the "state" in control. This encompass
   * the "position" of the free floating robot (i.e. its joint positions and the position/orientation of a link wrt an inertial frame) `q`,
   * the "velocity" of the free floating robot (i.e. its joint velocities and the twist of a link wrt an inertial frame) `\nu`.  
   * the "acceleration" of the free floating robot (i.e. its joint acceleration and the twist acceleration [or equivalently the angular acceleration and a point acceleratio] of a link wrt an inertial frame) `\dot{\nu}`. 
   * the internal torques exerted on the joints of the robot `\tau` 
   * the external force/torques applied on the robot (i.e. where they are applied and their intensities) `f^x_i` . 
 
-Considered Sensors
---------------------------
+### Considered Sensors
 The sensors that we should merge in the estimation are:
 * Six Axis F/T sensors embedded in a link (measuring the internal forces  `f` between the two parts of the link)
 * Gyroscope (measuring the angular velocity of a link wrt to an inertial frame)
