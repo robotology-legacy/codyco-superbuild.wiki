@@ -31,6 +31,20 @@ Note that goals T1, T2, T3 are all related to improve the joint torque estimatio
 
 ## Torque estimation related Goals 
 
+### Goal T0: Replicate wholeBodyDynamicsTree algorithm with external forces at the end effectors
+
+Given the measurement of:
+* the embedded Six Axis F/T sensors
+* an IMU (plus the numerical derivative of the angular velocity)
+* the joint encoders (plus the numerical derivatives for getting angular velocities and accelerations) 
+* given that the external wrenches are located at the end effectors
+
+Return:
+* the intensity of the external wrenches 
+* the value of the joint torques 
+
+This is exactly the algorithm implemented (but with an hardcoded assumption on the number of IMUs) in the [TorqueEstimationTree](http://wiki.icub.org/codyco/dox/html/classiCub_1_1iDynTree_1_1TorqueEstimationTree.html) class that is used in wholeBodyDynamicsTree . However replicate the same results with the BERDY framework will be an important first step.
+
 ### Goal T1: Replicate wholeBodyDynamicsTree algorithm 
 
 Given the measurement of:
